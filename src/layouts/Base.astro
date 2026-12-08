@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css'
+import Analytics from '@vercel/analytics/astro'
 import type { Locale } from '../i18n/config'
 import { t } from '../i18n/ui'
 import ChatWidget from '../components/ChatWidget.tsx'
@@ -76,6 +77,7 @@ const finalSchema = schema ?? baseSchema
   {plausibleDomain && <script defer data-domain={plausibleDomain} src="https://plausible.io/js/script.js"></script>}
 
   <script type="application/ld+json" set:html={JSON.stringify(finalSchema)}></script>
+  <Analytics />
 </head>
 <body>
   <a href="#main" style="position:absolute;left:-9999px;top:0;background:#004F71;color:#fff;padding:12px 20px;z-index:9999;" onfocus="this.style.left='0'" onblur="this.style.left='-9999px'">
