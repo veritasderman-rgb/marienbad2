@@ -11,15 +11,13 @@ function getAllowedOrigin(url: string): string {
   return ''
 }
 
-/** Extract client IP — on Vercel, use the rightmost non-private IP from x-forwarded-for */
+/** IP klienta: Vercel ji dává do x-real-ip; v x-forwarded-for je klient první zleva, vpravo je sdílená proxy */
 function getClientIp(request: Request): string {
-  const xff = request.headers.get('x-forwarded-for')
-  if (xff) {
-    // Vercel appends the real client IP as the last entry
-    const ips = xff.split(',').map(s => s.trim())
-    return ips[ips.length - 1] || 'unknown'
-  }
-  return request.headers.get('x-real-ip') || 'unknown'
+  return (
+    request.headers.get('x-real-ip')?.trim() ||
+    request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
+    'unknown'
+  )
 }
 
 // --- Rate limiting (in-memory, limited on serverless — consider Vercel KV for production) ---
