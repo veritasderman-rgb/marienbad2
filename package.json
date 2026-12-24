@@ -8,7 +8,23 @@
     "onlyBuiltDependencies": [
       "esbuild",
       "sharp"
-    ]
+    ],
+    "overrides": {
+      "astro>sharp": "^0.35.5",
+      "brace-expansion@1": "^1.1.21",
+      "brace-expansion@2": "^2.1.7",
+      "cross-spawn@7": "^7.1.1",
+      "lodash@4": "^4.18.1",
+      "nanoid@3": "^3.3.18",
+      "nanoid@5": "^5.1.16",
+      "postcss@8": "^8.5.23",
+      "prosemirror-view@1": "^1.42.3",
+      "source-map-js@1": "^1.2.2",
+      "tar@7": "^7.5.24"
+    },
+    "patchedDependencies": {
+      "@astrojs/vercel@8.2.11": "patches/@astrojs__vercel@8.2.11.patch"
+    }
   },
   "scripts": {
     "dev": "astro dev",

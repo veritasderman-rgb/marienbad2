@@ -1,0 +1,30 @@
+diff --git a/dist/serverless/entrypoint.js b/dist/serverless/entrypoint.js
+index 0f08dc6062758130b88bbfc385e4ac6438ee8df2..f214a11e60bc2ac2888de52642b00a87c8d9f92f 100644
+--- a/dist/serverless/entrypoint.js
++++ b/dist/serverless/entrypoint.js
+@@ -3,9 +3,7 @@ import { NodeApp } from "astro/app/node";
+ import { setGetEnv } from "astro/env/setup";
+ import {
+   ASTRO_LOCALS_HEADER,
+-  ASTRO_MIDDLEWARE_SECRET_HEADER,
+-  ASTRO_PATH_HEADER,
+-  ASTRO_PATH_PARAM
++  ASTRO_MIDDLEWARE_SECRET_HEADER
+ } from "../index.js";
+ setGetEnv((key) => process.env[key]);
+ const createExports = (manifest, {
+@@ -14,14 +12,9 @@ const createExports = (manifest, {
+ }) => {
+   const app = new NodeApp(manifest);
+   const handler = async (req, res) => {
+-    const url = new URL(`https://example.com${req.url}`);
+     const clientAddress = req.headers["x-forwarded-for"];
+     const localsHeader = req.headers[ASTRO_LOCALS_HEADER];
+     const middlewareSecretHeader = req.headers[ASTRO_MIDDLEWARE_SECRET_HEADER];
+-    const realPath = req.headers[ASTRO_PATH_HEADER] ?? url.searchParams.get(ASTRO_PATH_PARAM);
+-    if (typeof realPath === "string") {
+-      req.url = realPath;
+-    }
+     let locals = {};
+     if (localsHeader) {
+       if (middlewareSecretHeader !== middlewareSecret) {
